@@ -1,0 +1,150 @@
+# Senior Design Projects
+
+This repository contains two distinct Angular applications for senior design project.
+
+## Projects Overview
+
+### 1. OSM_Website
+**Purpose**: Business website and online storefront
+**Location**: `/OSM_Website`
+**Tech Stack**: Angular 20, TailwindCSS v4, Firebase
+**Design**: Bright, rustic-modern urban aesthetic with light and dark modes
+
+**Key Features**:
+- Home page
+- Login/Authentication
+- About page
+- Online storefront
+- User authentication
+- Product catalog
+- File uploads for product images
+
+### 2. Admin_Portal
+**Purpose**: Flexible admin dashboard for various business needs
+**Location**: `/Admin_Portal`
+**Tech Stack**: Angular 20, TailwindCSS v4, Firebase, SSR
+**Design**: Professional aesthetic with light and dark modes
+
+**Key Features**:
+- Flexible dashboard system
+- User management
+- Database integration
+- Authentication & authorization
+- File uploads
+- Toast notifications
+- Configurable for different business types
+
+## Development Standards
+
+### Naming Conventions
+- **Files**: kebab-case (e.g., `user-profile.component.ts`)
+- **Classes**: PascalCase (e.g., `UserProfileComponent`)
+- **Variables/Functions**: camelCase (e.g., `getUserProfile()`)
+- **Constants**: UPPER_SNAKE_CASE (e.g., `API_BASE_URL`)
+- **Interfaces**: PascalCase with 'I' prefix (e.g., `IUser`)
+- **Types**: PascalCase (e.g., `UserRole`)
+
+### Project Structure (Both Projects)
+```
+src/
+├── app/
+│   ├── core/                    # Singleton services, guards, interceptors
+│   │   ├── services/           # Core services (auth, firebase, etc.)
+│   │   ├── guards/             # Route guards
+│   │   ├── interceptors/       # HTTP interceptors
+│   │   └── models/             # Shared interfaces and types
+│   ├── shared/                  # Shared components, directives, pipes
+│   │   ├── components/         # Reusable UI components
+│   │   ├── directives/         # Custom directives
+│   │   └── pipes/              # Custom pipes
+│   ├── features/                # Feature modules (lazy loaded)
+│   │   ├── home/
+│   │   ├── auth/
+│   │   └── [feature-name]/
+│   └── layouts/                 # Layout components (header, footer, etc.)
+├── assets/                      # Static assets
+├── environments/                # Environment configurations
+└── styles/                      # Global styles and themes
+```
+
+### Code Style
+- Use Prettier for formatting (configured in package.json)
+- Single quotes for strings
+- 100 character line width
+- Arrow functions preferred over function declarations
+- Use async/await over promise chains
+- Strict typing with TypeScript (avoid 'any' type)
+
+### Component Guidelines
+- Use standalone components (Angular 20 default)
+- Implement OnPush change detection where possible
+- Keep components focused (single responsibility)
+- Use signals for reactive state management
+- Prefix private members with underscore
+
+### Service Guidelines
+- Use `providedIn: 'root'` for singleton services
+- Implement proper error handling
+- Use RxJS operators for data transformation
+- Document public methods with JSDoc comments
+
+### Git Workflow
+- Create feature branches from main
+- Use descriptive commit messages (Conventional Commits format)
+- Keep commits focused and atomic
+- PR reviews required before merging
+
+### Testing
+- Write unit tests for services and components
+- Maintain test coverage above 80%
+- Use Jasmine/Karma for testing
+
+## Theming System
+
+Both projects use CSS custom properties for theming with light/dark mode support.
+
+### OSM_Website Colors
+- Bright, rustic-modern urban palette
+- Warm terracotta, urban grays, natural greens
+
+### Admin_Portal Colors
+- Professional, clean palette
+- Blues, neutral grays, semantic colors
+
+Theme switching is handled via a `ThemeService` that toggles data attributes on the document root.
+
+## Firebase Integration
+
+Both projects use Firebase for:
+- Authentication (Email/Password, Google OAuth)
+- Firestore Database
+- Cloud Storage (File uploads)
+- Hosting
+
+Configuration files are located in `/environments` with placeholder values.
+
+## Environment Setup
+
+1. Install dependencies: `npm install` (in each project folder)
+2. Configure Firebase credentials in environment files
+3. Start dev server: `npm start`
+4. Run tests: `npm test`
+5. Build production: `npm run build`
+
+## Important Notes
+
+- Never commit sensitive data (Firebase keys should be in environment files)
+- Keep styles consistent within each project
+- Follow the established naming conventions
+- Write tests for new features
+- Document complex logic with comments
+- Use TypeScript strict mode
+- Implement proper error handling
+- Consider accessibility (a11y) in UI components
+
+## Resources
+
+- Angular Docs: https://angular.dev
+- TailwindCSS v4 Docs: https://tailwindcss.com
+- Firebase Docs: https://firebase.google.com/docs
+- Angular Style Guide: https://angular.dev/style-guide
